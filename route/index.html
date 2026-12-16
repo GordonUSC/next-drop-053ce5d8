@@ -160,6 +160,7 @@ footer{padding:30px 0 120px;font-size:14.5px;color:var(--mute)}
 .tray .btn{background:var(--y);color:var(--ink);border-color:var(--y)}
 @media(min-width:760px){.xfers{grid-template-columns:1fr 1fr}.lane{flex:1 1 calc(25% - 8px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+.stop{scroll-margin-top:6rem}
 </style></head>
 <body>
 <div class="bar"><div class="w"><span>For Dane</span><span><i>&#9679;</i> 20 stops · 3 lines</span></div></div>
@@ -289,7 +290,7 @@ footer{padding:30px 0 120px;font-size:14.5px;color:var(--mute)}
    li.appendChild(st);ul.appendChild(li)});
  }
  /* step 1 and 2: pick a lane, light the map, reveal the top three */
- var map=document.querySelector('.map');
+ var map=document.querySelector('.map'), wave=0;
  document.querySelectorAll('.lane').forEach(function(b){b.onclick=function(){
   var L=b.dataset.lane;
   document.querySelectorAll('.lane').forEach(function(u){u.setAttribute('aria-pressed',u===b)});
@@ -297,7 +298,8 @@ footer{padding:30px 0 120px;font-size:14.5px;color:var(--mute)}
   var hiring=fit.filter(function(c){return c.lanes[L]===3}).length;
   map.classList.add('lit');
   map.querySelectorAll('a[data-n]').forEach(function(a){a.classList.remove('on')});
-  fit.forEach(function(c,j){setTimeout(function(){var a=map.querySelector('a[data-n="'+c.n+'"]');if(a)a.classList.add('on')},j*70)});
+  var waveId=++wave;
+  fit.forEach(function(c,j){setTimeout(function(){if(waveId!==wave)return;var a=map.querySelector('a[data-n="'+c.n+'"]');if(a)a.classList.add('on')},j*70)});
   document.getElementById('hint').innerHTML='<b>'+fit.length+' stops</b> fit '+NAMES[L]+'. <b>'+hiring+'</b> '+(hiring===1?'is':'are')+' hiring for it (rechecked Dec 16).';
   var top=fit.slice(0,3), box=document.getElementById('topl');
   document.getElementById('toph').textContent='Your top 3 for '+NAMES[L];
@@ -334,6 +336,7 @@ footer{padding:30px 0 120px;font-size:14.5px;color:var(--mute)}
   var t=document.getElementById(b.dataset.c).textContent;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy'});
   setTimeout(function(){b.textContent='Copy'},1800)}});
+ document.addEventListener('click',function(ev){var link=ev.target.closest('a[href^="#c"]');if(!link)return;var t=document.getElementById(link.getAttribute('href').slice(1));if(t&&t.matches('.stop')&&t.closest('[hidden]')){document.querySelector('.sign[data-f="all"]').click()}},true);
  render();
 })();
 </script>

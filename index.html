@@ -202,7 +202,7 @@ table.blank{width:100%;border-collapse:collapse;background:var(--paper)}table.bl
 .now .jump{margin:14px 0 18px}
 @keyframes fr{0%,100%{transform:none}50%{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #ff5a1f}}
 @media (prefers-reduced-motion:reduce){.fresh{animation:none}}
-.gone{opacity:.6;text-decoration:line-through;text-decoration-thickness:1px}</style></head><body>
+.gone{opacity:.6;text-decoration:line-through;text-decoration-thickness:1px}.tk[hidden]{display:none!important}.tk,section{scroll-margin-top:5rem}.hand{justify-content:flex-start}</style></head><body>
 <header class="hero"><div class="stage"><video id="film" muted playsinline preload="auto" poster="a/kit.jpg" aria-hidden="true"><source src="a/kit.mp4" type="video/mp4"></video></div>
 <div class="w title"><h1><span class="l1">Your</span><span class="l2">next</span><span class="l3">drop</span></h1>
 <div class="deck-row" style="margin-top:18px"><button class="platter" id="platter" aria-label="Play or pause the record"></button><div><button class="b" id="play" aria-pressed="false"><span id="playlab">Press play</span></button></div></div><p class="sub">For Dane. Nine years of helping people get energy right. Here is a plan for what comes next, built for you with love. Gordon asked for it. Use it whenever you are ready.</p>
@@ -297,7 +297,7 @@ var tabs=all('.tab'),jobs=all('.tk');
 tabs.forEach(function(t){t.addEventListener('click',function(){var l=t.getAttribute('data-lane');tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)});jobs.forEach(function(j){j.hidden=!(l==='all'||(l==='mine'?j.classList.contains('saved'):j.getAttribute('data-lane')===l))});var none=d.getElementById('none');if(none)none.hidden=!(l==='mine'&&!saved.length)})});
 // my deck
 var saved=get('dane_deck',[]),cnt=d.getElementById('count');
-function paint(){jobs.forEach(function(j){var s=saved.indexOf(j.id)>-1;j.classList.toggle('saved',s);var b=j.querySelector('.save');b.textContent=s?'In your deck':'Add to my deck';b.setAttribute('aria-pressed',s)});if(cnt)cnt.textContent=saved.length}
+function paint(){jobs.forEach(function(j){var s=saved.indexOf(j.id)>-1;j.classList.toggle('saved',s);var b=j.querySelector('.save');b.textContent=s?'In your deck':'Add to my deck';b.setAttribute('aria-pressed',s)});if(cnt)cnt.textContent=saved.length;var mineTab=d.querySelector('.tab[data-lane="mine"][aria-pressed="true"]');if(mineTab)mineTab.click()}
 all('.save').forEach(function(b){b.addEventListener('click',function(){var id=b.closest('.tk').id,i=saved.indexOf(id);if(i>-1)saved.splice(i,1);else saved.push(id);set('dane_deck',saved);paint();if(window.__tr)window.__tr()})});paint();
 // set list
 var done=get('dane_set',{}),boxes=all('.trk input'),bar=d.getElementById('bar'),pg=d.getElementById('progress');
